@@ -59,7 +59,7 @@ class IdentityView(generics.GenericAPIView):
                 birth_date=request_content.get("birth_date"),
             )
         except httpx.HTTPError as exc:
-            raise InterOpsCommunicationException(detail=f"Error contacting InterOps: {exc}") from exc
+            raise InterOpsCommunicationException(detail="Error contacting InterOps") from exc
         # Only log request with a full InterOps exchange (ignore timeout & connection errors)
         try:
             interops_response = parse_response(interops_exchange.response)

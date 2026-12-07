@@ -96,7 +96,7 @@ def test_interops_unavailable(api_client, settings):
             {
                 "attr": None,
                 "code": "interops-communication-error",
-                "detail": "Error contacting InterOps: Mock Error",
+                "detail": "Error contacting InterOps",
             }
         ],
         "type": "server_error",
