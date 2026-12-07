@@ -1,9 +1,12 @@
 import dataclasses
+import functools
 
 import httpx
 from django.db import transaction
 from django.utils.decorators import method_decorator
+from drf_spectacular.generators import SchemaGenerator
 from drf_spectacular.utils import extend_schema, extend_schema_view
+from drf_spectacular.views import SpectacularAPIView
 from rest_framework import generics, status
 from rest_framework.exceptions import APIException
 from rest_framework.request import Request
@@ -14,6 +17,22 @@ from api_relay_cnav.api.serializers import IdentitySerializer
 from api_relay_cnav.audits.models import InterOpsCall
 from api_relay_cnav.rate_limit.throttling import BurstThrottle, LongThrottle
 from api_relay_cnav.utils.interops import get_client, parse_response
+
+
+@functools.cache
+def get_openapi_schema() -> dict:
+    return SchemaGenerator().get_schema(public=True)
+
+
+class OpenAPISchemaView(SpectacularAPIView):
+    # Simplified SpectacularAPIView with cached schema
+
+    @extend_schema(exclude=True)
+    def get(self, request: Request) -> Response:
+        return Response(
+            data=get_openapi_schema(),
+            headers={"Content-Disposition": f'inline; filename="{self._get_filename(request, version=None)}"'},
+        )
 
 
 class InterOpsCommunicationException(APIException):
