@@ -1,0 +1,3 @@
+# Generated lockfile, but avoid file collapsed on Github PRs
+# Never perform a text-merge: lockfile should be regenerated
+uv.lock -linguist-generated -merge
